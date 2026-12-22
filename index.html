@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>应届生第一份工作值不值 · 签三方前先测一下</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    background:#f1f6f4;color:#0f231e;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:480px;margin:0 auto;min-height:100vh;padding:14px 14px 96px;position:relative}
+  .hide{display:none!important}
+
+  .cover{padding:26px 6px 0}
+  .cover .eyebrow{font-size:12px;letter-spacing:.18em;color:#6c837c;font-weight:600}
+  .cover h1{font-size:34px;line-height:1.28;margin:10px 0 10px;letter-spacing:-.5px}
+  .cover h1 em{font-style:normal;color:#0e8f6f}
+  .cover .sub{font-size:15px;color:#4a5f59;margin:0 0 22px}
+  .cover .points{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+  .cover .pt{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#22332e}
+  .cover .pt i{flex:0 0 20px;height:20px;border-radius:50%;background:#0f3d33;color:#fff;font-size:11px;font-style:normal;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:700;
+    background:#0f3d33;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+  .btn.green{background:#0e8f6f}
+  .btn.ghost{background:#fff;color:#0f3d33;border:1px solid #d6e6e0}
+  .tiny{font-size:12px;color:#7d938c;text-align:center;margin-top:10px}
+  .cover .brand{margin-top:28px;text-align:center;font-size:12px;color:#93a8a1}
+
+  .q-top{display:flex;align-items:center;gap:10px;margin:8px 2px 14px}
+  .q-back{width:34px;height:34px;border-radius:50%;border:1px solid #d6e6e0;background:#fff;color:#0f3d33;font-size:16px;cursor:pointer}
+  .q-progress{flex:1;height:6px;border-radius:99px;background:#dcebe6;overflow:hidden}
+  .q-progress span{display:block;height:100%;width:0;background:#0e8f6f;border-radius:99px;transition:width .25s}
+  .q-idx{font-size:12px;color:#6c837c;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .q-card{background:#fff;border-radius:20px;padding:22px 18px 20px;box-shadow:0 6px 24px rgba(15,35,30,.06)}
+  .q-kicker{font-size:11px;letter-spacing:.14em;color:#0e8f6f;font-weight:700;margin-bottom:6px}
+  .q-title{font-size:21px;font-weight:800;line-height:1.42;margin:0 0 6px}
+  .q-hint{font-size:13px;color:#7d938c;margin:0 0 16px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{border:1.5px solid #dcebe6;background:#f9fcfb;border-radius:14px;padding:13px 15px;font-size:15px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;color:#0f231e;gap:10px}
+  .opt:active{transform:scale(.99)}
+  .opt.on{border-color:#0e8f6f;background:#e8f5f0;font-weight:700}
+  .opt small{color:#7d938c;font-size:12px;font-weight:400;text-align:right;flex:0 0 auto}
+  .range-wrap{padding:8px 2px 2px}
+  .range-val{font-size:38px;font-weight:800;letter-spacing:-1px;color:#0f3d33;font-variant-numeric:tabular-nums}
+  .range-val span{font-size:15px;font-weight:500;color:#6c837c;margin-left:4px}
+  input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;background:#dcebe6;margin:18px 0 6px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#0e8f6f;
+    border:4px solid #fff;box-shadow:0 2px 8px rgba(15,35,30,.22)}
+  .q-range-ends{display:flex;justify-content:space-between;font-size:12px;color:#93a8a1;margin-top:2px}
+  .q-next{margin-top:18px}
+
+  .r-head{background:linear-gradient(135deg,#0c211c 0%,#16453a 100%);border-radius:22px;padding:20px 18px 18px;color:#fff;
+    display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .r-head .l{flex:1;min-width:0}
+  .r-head .tag{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.62);font-weight:600}
+  .r-head h1{font-size:22px;line-height:1.32;margin:6px 0 8px;letter-spacing:-.3px;white-space:nowrap}
+  .r-head p{font-size:12px;line-height:1.65;color:rgba(255,255,255,.72);margin:0}
+  .r-head .r{flex:0 0 104px;text-align:left}
+  .r-head .r .k{font-size:11px;color:rgba(255,255,255,.66)}
+  .r-head .r .score{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+  .r-head .r .tier{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;
+    background:rgba(14,143,111,.3);color:#a9f0d8;border:1px solid rgba(90,220,180,.4);white-space:nowrap}
+  .r-head .r .note{font-size:10px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+
+  .stats3{display:flex;gap:8px;margin-bottom:12px}
+  .stat3{flex:1;background:#fff;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:0 4px 16px rgba(15,35,30,.05)}
+  .stat3 .k{font-size:11px;color:#7d938c;margin-bottom:4px}
+  .stat3 .v{font-size:17px;font-weight:800;color:#0f3d33;line-height:1.25;font-variant-numeric:tabular-nums}
+  .stat3 .v small{font-size:11px;font-weight:500;color:#6c837c}
+  .stat3 .d{font-size:10px;color:#93a8a1;margin-top:4px;line-height:1.4}
+
+  .card{background:#fff;border-radius:20px;padding:18px 16px 16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,35,30,.05)}
+  .card .no{font-size:11px;font-weight:800;color:#0e8f6f;letter-spacing:.08em}
+  .card h2{font-size:18px;margin:2px 0 10px;line-height:1.4}
+  .card p{font-size:14px;color:#22332e;margin:0 0 10px;line-height:1.75}
+  .rows{border-top:1px solid #e9f2ee;margin-top:6px;padding-top:4px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f3f8f6;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:#6c837c}
+  .row .v{font-weight:700;color:#0f3d33;font-variant-numeric:tabular-nums;text-align:right}
+  .dimbar{height:8px;border-radius:99px;background:#e9f2ee;margin:4px 0 12px;overflow:hidden}
+  .dimbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0e8f6f,#4fc3a1)}
+  .dimhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .dimhead .s{font-size:22px;font-weight:800;color:#0f3d33;font-variant-numeric:tabular-nums}
+  .dimhead .s small{font-size:12px;color:#7d938c;font-weight:500}
+  .twocol{display:flex;gap:8px}
+  .twocol .tw{flex:1;background:#f3f8f6;border-radius:14px;padding:11px 12px}
+  .twocol .tw .t{font-size:11px;color:#7d938c;letter-spacing:.06em;font-weight:700;margin-bottom:4px}
+  .twocol .tw .n{font-size:15px;font-weight:800;color:#0f3d33;margin-bottom:4px}
+  .twocol .tw p{font-size:12px;line-height:1.6;color:#4a5f59;margin:0}
+  .advice{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+  .advice i{flex:0 0 22px;height:22px;border-radius:50%;background:#0e8f6f;color:#fff;font-style:normal;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .advice p{margin:0;font-size:14px}
+  .disclaimer{font-size:11.5px;color:#7d938c;line-height:1.7;padding:4px 6px 10px;text-align:justify}
+
+  .bottombar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(241,246,244,0) 0%,rgba(241,246,244,.94) 34%,#f1f6f4 100%);}
+  .bottombar .in{max-width:480px;margin:0 auto;display:flex;gap:9px}
+  .bottombar .btn{flex:1}
+
+  .poster-mask{position:fixed;inset:0;background:rgba(6,20,17,.82);z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px;overflow:auto}
+  .poster-mask img{width:min(78vw,340px);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block}
+  .poster-mask .hint{color:#fff;font-size:13px;margin-top:14px;opacity:.85;text-align:center}
+  .poster-mask .close{margin-top:12px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:9px 22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="screen-cover" class="cover">
+    <div class="eyebrow">OFFER CHECK · 应届生专用</div>
+    <h1>第一份工作<br><em>到底值不值</em>？</h1>
+    <p class="sub">把月薪、年终、补贴、五险一金、大小周、通勤、带教、行业前景全折进去，20 道题、6 个维度，算一份真正属于你的「offer 体检报告」。约 3 分钟。</p>
+    <div class="points">
+      <div class="pt"><i>1</i><span>把“月薪过万”拆成真实时薪和首年实际到手</span></div>
+      <div class="pt"><i>2</i><span>钱、时间、保障、成长、行业公司、人与感受 6 个维度打分</span></div>
+      <div class="pt"><i>3</i><span>生成一张报告图，可以直接保存发出去</span></div>
+    </div>
+    <button class="btn" id="btn-start">开始体检 · 20 题约 3 分钟</button>
+    <p class="tiny">趣味测算 · 非职业建议 · 结果仅供决策参考<br>所有计算都在你的手机上完成，不上传任何信息</p>
+    <p class="brand">由 <span id="brand-name">@芋圆葡萄</span> 制作</p>
+  </section>
+
+  <section id="screen-quiz" class="hide">
+    <div class="q-top">
+      <button class="q-back" id="btn-back" aria-label="上一题">‹</button>
+      <div class="q-progress"><span id="q-bar"></span></div>
+      <div class="q-idx" id="q-idx">1 / 20</div>
+    </div>
+    <div class="q-card">
+      <div class="q-kicker" id="q-kicker"></div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-hint" id="q-hint"></p>
+      <div id="q-body"></div>
+      <button class="btn q-next hide" id="btn-next">下一题</button>
+    </div>
+  </section>
+
+  <section id="screen-report" class="hide">
+    <div id="report-body"></div>
+  </section>
+
+</div>
+
+<div class="bottombar hide" id="bottombar">
+  <div class="in">
+    <button class="btn green" id="btn-poster">保存分享图</button>
+    <button class="btn ghost" id="btn-retry" style="flex:0 0 110px;font-size:15px;white-space:nowrap">再测一次</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. 你只需要改这个 CONFIG
+   ========================================================= */
+const CITIES = [
+  { value: 1, label: "一线城市", ref: 8000 },
+  { value: 2, label: "新一线城市", ref: 6500 },
+  { value: 3, label: "二线城市", ref: 5500 },
+  { value: 4, label: "三线及以下", ref: 4500 }
+];
+
+const MAPS = {
+  raise: {
+    fixed: { score: 92, label: "每年固定调薪" },
+    small: { score: 70, label: "每年小幅普调（3–5%）" },
+    perf:  { score: 52, label: "看绩效，不确定" },
+    none:  { score: 28, label: "基本不涨" }
+  },
+  otPay: {
+    both: { score: 95, label: "有加班费或调休" },
+    comp: { score: 78, label: "只能调休" },
+    none: { score: 38, label: "没有补偿" },
+    unk:  { score: 55, label: "还没问过" }
+  },
+  invis: {
+    no:        { score: 95, label: "几乎不会" },
+    sometimes: { score: 78, label: "偶尔" },
+    often:     { score: 48, label: "经常" },
+    always:    { score: 18, label: "要求随叫随到" }
+  },
+  social: {
+    full: { score: 100, label: "按实际工资足额交" },
+    min:  { score: 62,  label: "按最低基数交" },
+    unk:  { score: 45,  label: "不清楚怎么交" },
+    none: { score: 10,  label: "不交" }
+  },
+  trial: {
+    none:   { months: 0, ratio: 1,   label: "没有试用期" },
+    m3_80:  { months: 3, ratio: 0.8, label: "3 个月，8 折" },
+    m3_low: { months: 3, ratio: 0.7, label: "3 个月，低于 8 折" },
+    m6_80:  { months: 6, ratio: 0.8, label: "6 个月，8 折" }
+  },
+  contract: {
+    std3:  { score: 95, label: "3 年以上，无违约金" },
+    short: { score: 85, label: "1–2 年" },
+    bond:  { score: 42, label: "有服务期或违约金" },
+    unk:   { score: 55, label: "还没看过合同" }
+  },
+  learn: {
+    mentor: { score: 95, label: "有明确导师，愿意教" },
+    some:   { score: 75, label: "有人带，但不系统" },
+    self:   { score: 48, label: "主要靠自己摸索" },
+    none:   { score: 25, label: "基本没人带" }
+  },
+  train: {
+    system: { score: 95, label: "有系统培训或轮岗" },
+    some:   { score: 72, label: "有零散培训" },
+    self:   { score: 48, label: "基本靠自己学" },
+    none:   { score: 28, label: "完全没听说过" }
+  },
+  fit: {
+    exact: { score: 100, label: "完全对口" },
+    near:  { score: 82,  label: "沾边，转个弯也算" },
+    far:   { score: 60,  label: "不太对口，先干着" },
+    none:  { score: 35,  label: "完全不相干" }
+  },
+  industry: {
+    up:      { score: 95, label: "明确上升" },
+    flat:    { score: 72, label: "平稳" },
+    unclear: { score: 48, label: "看不清" },
+    down:    { score: 28, label: "下行或收缩" }
+  },
+  company: {
+    leader: { score: 95, label: "知名公司或细分头部" },
+    mid:    { score: 72, label: "中型公司，正常经营" },
+    small:  { score: 50, label: "小公司或创业团队" },
+    risk:   { score: 22, label: "有裁员/欠薪传闻" }
+  },
+  research: {
+    deep:    { score: 95, label: "实习过或问过在职员工" },
+    mid:     { score: 78, label: "看过官网和员工评价" },
+    shallow: { score: 50, label: "只看了招聘信息和 HR 介绍" },
+    none:    { score: 30, label: "基本没了解" }
+  },
+  leader: {
+    great:  { score: 95, label: "专业、实在、愿意教" },
+    normal: { score: 72, label: "正常沟通" },
+    pitch:  { score: 36, label: "画饼、压价或含糊" },
+    bad:    { score: 18, label: "感觉不太好" }
+  },
+  like: {
+    love: { score: 92, label: "挺喜欢，也看好" },
+    okay: { score: 72, label: "还行，不排斥" },
+    meh:  { score: 52, label: "说不上喜欢" },
+    no:   { score: 28, label: "不喜欢，也不看好" }
+  }
+};
+
+const CONFIG = {
+  brand: "@芋圆葡萄",
+  subject: "offer 体检",
+
+  cities: CITIES,
+
+  // 20 题 · 6 个维度
+  questions: [
+    { id: "city",     type: "choice", kicker: "Q1 · 城市",   title: "这份工作在哪座城市？", hint: "用来对比当地的应届起薪参考线。",
+      options: CITIES.map(c => ({ label: c.label, value: c.value, hint: "参考线 " + c.ref + " 元" })) },
+    { id: "salary",   type: "slider", kicker: "Q2 · 钱",     title: "offer 上的税前月薪是多少？", hint: "写合同上的基本工资，不含一次性签字费。只用于计算，不会上传。", min: 3000, max: 30000, step: 500, def: 6000, unit: "元/月" },
+    { id: "bonus",    type: "slider", kicker: "Q3 · 钱",     title: "一年发几个月工资（含年终奖）？", hint: "13 薪就填 1，没有年终奖填 0。", min: 0, max: 8, step: 0.5, def: 1, unit: "个月年终奖" },
+    { id: "subsidy",  type: "choice", kicker: "Q4 · 钱",     title: "每月有多少补贴或包吃住？", hint: "餐补、房补、交通补、宿舍、班车，都折成钱算。",
+      options: [
+        { label: "没有",            value: 0,    hint: "纯工资" },
+        { label: "不到 300/月",     value: 250,  hint: "意思一下" },
+        { label: "300–1000/月",     value: 650,  hint: "比较常见" },
+        { label: "包吃住或 1000+",  value: 1300, hint: "隐形收入" }
+      ] },
+    { id: "raise",    type: "choice", kicker: "Q5 · 钱",     title: "转正后，涨薪机制清楚吗？", hint: "涨薪慢是应届生最容易忽略的长期损失。",
+      options: [
+        { label: "每年固定调薪",    value: "fixed", hint: "写进制度" },
+        { label: "每年小幅普调",    value: "small", hint: "3–5%" },
+        { label: "看绩效，不确定",  value: "perf",  hint: "最常见" },
+        { label: "基本不涨",        value: "none",  hint: "要小心" }
+      ] },
+
+    { id: "schedule", type: "choice", kicker: "Q6 · 时间",   title: "这份工作的作息是？", hint: "按最真实的那种选，别按 HR 说的最好情况选。",
+      options: [
+        { label: "双休，几乎不加班", value: "r5",   hint: "≤0.5h/天" },
+        { label: "双休，但经常加班", value: "r5b",  hint: "1–2h/天" },
+        { label: "大小周",           value: "r55",  hint: "一周单一周双" },
+        { label: "单休",             value: "r6",   hint: "一周上 6 天" },
+        { label: "996",              value: "r996", hint: "早 9 晚 9 六天" }
+      ] },
+    { id: "commute",  type: "slider", kicker: "Q7 · 时间",   title: "单程通勤大概多久？", hint: "从出门到坐到自己工位。租房还是住家都不影响，填真实的。", min: 5, max: 120, step: 5, def: 30, unit: "分钟" },
+    { id: "otPay",    type: "choice", kicker: "Q8 · 时间",   title: "加班有加班费或调休吗？", hint: "这一条决定你的加班是“换钱”还是“白干”。",
+      options: [
+        { label: "加班费或调休都有", value: "both", hint: "最理想" },
+        { label: "只能调休",         value: "comp", hint: "常见" },
+        { label: "没有补偿",         value: "none", hint: "白干" },
+        { label: "还没问过",         value: "unk",  hint: "签前问" }
+      ] },
+    { id: "invis",    type: "choice", kicker: "Q9 · 时间",   title: "下班后，还会被工作消息找吗？", hint: "隐形加班不算工时，但会吃掉你的晚上。",
+      options: [
+        { label: "几乎不会",         value: "no",        hint: "边界清楚" },
+        { label: "偶尔",             value: "sometimes", hint: "能接受" },
+        { label: "经常",             value: "often",     hint: "要留意" },
+        { label: "要求随叫随到",     value: "always",    hint: "24 小时待命" }
+      ] },
+
+    { id: "social",   type: "choice", kicker: "Q10 · 保障",  title: "五险一金怎么交？", hint: "没问过就选“不清楚”——这也说明你该去问一下。",
+      options: [
+        { label: "按实际工资足额交", value: "full", hint: "最正规" },
+        { label: "按最低基数交",     value: "min",  hint: "到手多一点" },
+        { label: "不清楚 / 没问过",  value: "unk",  hint: "签前一定问" },
+        { label: "不交",             value: "none", hint: "只剩工资" }
+      ] },
+    { id: "trial",    type: "choice", kicker: "Q11 · 保障",  title: "试用期多久，工资打几折？", hint: "试用期是应届生最容易漏算的一笔钱。",
+      options: [
+        { label: "没有试用期",       value: "none",   hint: "少见但存在" },
+        { label: "3 个月，8 折",     value: "m3_80",  hint: "常见" },
+        { label: "3 个月，低于 8 折", value: "m3_low", hint: "要留意" },
+        { label: "6 个月，8 折",     value: "m6_80",  hint: "应届常见" }
+      ] },
+    { id: "contract", type: "choice", kicker: "Q12 · 保障",  title: "合同签几年？有没有违约金？", hint: "签之前把合同要过来看一遍，重点看这两条。",
+      options: [
+        { label: "3 年以上，无违约金", value: "std3",  hint: "正常" },
+        { label: "1–2 年",             value: "short", hint: "也正常" },
+        { label: "有服务期或违约金",   value: "bond",  hint: "要看清" },
+        { label: "还没看过合同",       value: "unk",   hint: "一定要看" }
+      ] },
+
+    { id: "learn",    type: "choice", kicker: "Q13 · 成长",  title: "进去以后，有人带你吗？", hint: "应届前 6 个月有没有人带，比月薪差 500 更影响后面。",
+      options: [
+        { label: "有明确导师",       value: "mentor", hint: "愿意教" },
+        { label: "有人带，但不系统", value: "some",   hint: "靠自己问" },
+        { label: "主要靠自己摸索",   value: "self",   hint: "常见" },
+        { label: "基本没人带",       value: "none",   hint: "要慎重" }
+      ] },
+    { id: "train",    type: "choice", kicker: "Q14 · 成长",  title: "公司有培训或轮岗吗？", hint: "有没有成体系的学习机会。",
+      options: [
+        { label: "有系统培训或轮岗", value: "system", hint: "加分" },
+        { label: "有零散培训",       value: "some",   hint: "看运气" },
+        { label: "基本靠自己学",     value: "self",   hint: "常态" },
+        { label: "完全没听说过",     value: "none",   hint: "别指望" }
+      ] },
+    { id: "fit",      type: "choice", kicker: "Q15 · 成长",  title: "它和你想去的方向对口吗？", hint: "和你的专业、目标岗位比一比。",
+      options: [
+        { label: "完全对口",         value: "exact", hint: "就是想去" },
+        { label: "沾边，转个弯也算", value: "near",  hint: "可以接受" },
+        { label: "不太对口，先干着", value: "far",   hint: "骑驴找马" },
+        { label: "完全不相干",       value: "none",  hint: "换赛道了" }
+      ] },
+
+    { id: "industry", type: "choice", kicker: "Q16 · 行业",  title: "这个行业未来 3–5 年，你看好吗？", hint: "不是问现在热不热，是问它还在不在长。",
+      options: [
+        { label: "明确上升",   value: "up",      hint: "在扩张" },
+        { label: "平稳",       value: "flat",    hint: "不功不过" },
+        { label: "看不清",     value: "unclear", hint: "多问问" },
+        { label: "下行或收缩", value: "down",    hint: "要小心" }
+      ] },
+    { id: "company",  type: "choice", kicker: "Q17 · 公司",  title: "这家公司的底子怎么样？", hint: "规模、业务、是否稳定——别只看 HR 说的。",
+      options: [
+        { label: "知名公司或细分头部", value: "leader", hint: "业务稳" },
+        { label: "中型公司，正常经营", value: "mid",    hint: "中规中矩" },
+        { label: "小公司或创业团队",   value: "small",  hint: "波动大" },
+        { label: "有裁员/欠薪传闻",    value: "risk",   hint: "去查一查" }
+      ] },
+    { id: "research", type: "choice", kicker: "Q18 · 功课",  title: "你对这家公司了解多少？", hint: "这一题是给你自己打的：你做了多少功课？",
+      options: [
+        { label: "实习过或问过在职员工",       value: "deep",    hint: "一手信息" },
+        { label: "看过官网和员工评价",         value: "mid",     hint: "做了功课" },
+        { label: "只看了招聘和 HR 介绍",       value: "shallow", hint: "信息单一" },
+        { label: "基本没了解",                 value: "none",    hint: "现在补" }
+      ] },
+
+    { id: "leaderA",  type: "choice", kicker: "Q19 · 人",    title: "面试官 / HR 给你的感觉？", hint: "画不画饼、专不专业，面试时其实能感觉出来。",
+      options: [
+        { label: "专业、实在、愿意教", value: "great",  hint: "好信号" },
+        { label: "正常沟通",           value: "normal", hint: "没毛病" },
+        { label: "画饼、压价或含糊",   value: "pitch",  hint: "警惕" },
+        { label: "感觉不太好",         value: "bad",    hint: "相信直觉" }
+      ] },
+    { id: "like",     type: "choice", kicker: "Q20 · 感受",  title: "抛开所有数字，你愿意去吗？", hint: "凭第一感觉选。",
+      options: [
+        { label: "挺喜欢，也看好",   value: "love", hint: "愿意" },
+        { label: "还行，不排斥",     value: "okay", hint: "可以试试" },
+        { label: "说不上喜欢",       value: "meh",  hint: "先干着" },
+        { label: "不喜欢，也不看好", value: "no",   hint: "再想想" }
+      ] }
+  ],
+
+  // 每个 id 的默认值（演示模式 / 漏填兜底）
+  defaults: {
+    city: 2, salary: 6000, bonus: 1, subsidy: 650, raise: "perf",
+    schedule: "r5", commute: 30, otPay: "unk", invis: "sometimes",
+    social: "full", trial: "m3_80", contract: "unk",
+    learn: "some", train: "some", fit: "near",
+    industry: "flat", company: "mid", research: "shallow",
+    leaderA: "normal", like: "okay"
+  },
+
+  // 五档结论
+  tiers: [
+    { min: 85, name: "值得签",   text: "这是应届 offer 里难得的那一档：时间、保障、成长、行业或感受大面积站得住，综合下来没有明显硬伤。签之前只要确认两件事：合同上的薪资写法和口头一致；五险一金按你填的基数足额交。", line: "综合下来没有明显硬伤，这种 offer 不用犹豫太久。", advice: "别为了“再看看”把它拖没了。可以礼貌地要 1–2 天考虑，同时把 offer 里所有口头承诺（年终、补贴、转正比例）写进邮件或三方附件。" },
+    { min: 72, name: "可以签",   text: "整体不错，有一两项在拖后腿。这份工作值得去，但去之前要把拖分的那一项谈清楚，别等入职后才发现。", line: "整体不错，去之前把拖分那一项谈清楚。", advice: "只谈一项：如果最拖分的是钱，就谈转正涨幅或补贴；如果最拖分的是时间，就谈清楚加班频率和调休规则。" },
+    { min: 58, name: "将就一下", text: "没大坑，也没亮点：给的钱刚够、活不算轻松、成长看运气。它不算差 offer，但只适合当跳板，不适合待太久。", line: "不坑你，但也不值得你待太久。", advice: "给自己设一个 18 个月的期限：进去先把能带走的项目、技能、人脉攒够，第 12 个月开始看外面。" },
+    { min: 44, name: "要慎重",   text: "至少有两项明显在亏你：可能是薪资被摊得很薄，可能是大小周加通勤，也可能是五险一金不交、没人带、行业在收缩。应届第一份工作的起点会被后面的简历继承，别急着签。", line: "至少有两项在明显亏你，先别急着签。", advice: "先把手上的其他流程走完再比；如果只能签它，也要在被录用前问清公积金基数、加班补偿和转正条件，留好书面记录。" },
+    { min: 0,  name: "再看别家",  text: "这份 offer 的短板已经压过它的好处：钱和保障至少有一头塌了，时间也未必轻松，行业或带教也看不到加分。除非你在本地有强约束（离家、户口、考编），否则建议继续投。", line: "短板压过了好处，接着投，别停。", advice: "别用“先就业再择业”安慰自己把有坑的约签了。把候选降到 3 家以内，重点查：社保公积金基数、试用期折扣、加班有没有加班费、合同期限和违约金。" }
+  ],
+
+  disclaimer: "本结果基于你填写的数据和模型设定的参考线计算，不构成职业、法律或财务建议；不含个税、绩效浮动和各地社保差异，城市参考线为模型设定值、非统计数据。以劳动合同写明的条款为准。"
+};
+
+/* =========================================================
+   2. 以下为逻辑与界面，一般不需要改
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const state = { idx: -1, ans: {} };
+
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function fmt(n, d){ return Number(n).toFixed(d === undefined ? 0 : d); }
+function pick(map, key, fb){ return map[key] || map[fb]; }
+
+function optsOf(q){
+  if(q.id === "city") return CITIES.map(c => ({ label: c.label, value: c.value, hint: "参考线 " + c.ref + " 元" }));
+  return q.options || [];
+}
+function defOf(q){
+  if(q.def !== undefined) return q.def;
+  if(CONFIG.defaults[q.id] !== undefined) return CONFIG.defaults[q.id];
+  const o = optsOf(q)[0]; return o ? o.value : 0;
+}
+
+/* 启动自检：选择题必须有选项，防止“第 8 题点进去是空的” */
+(function validate(){
+  CONFIG.questions.forEach((q, i) => {
+    if(q.type === "choice" && optsOf(q).length === 0) console.error("题目缺少选项：", i + 1, q.id);
+  });
+})();
+
+/* ---------- 计算 ---------- */
+function compute(a){
+  const city = CITIES.find(x => x.value === a.city) || CITIES[2];
+  const raise = pick(MAPS.raise, a.raise, "perf");
+  const otPay = pick(MAPS.otPay, a.otPay, "unk");
+  const invis = pick(MAPS.invis, a.invis, "sometimes");
+  const soc = pick(MAPS.social, a.social, "unk");
+  const tri = pick(MAPS.trial, a.trial, "none");
+  const contract = pick(MAPS.contract, a.contract, "unk");
+  const learn = pick(MAPS.learn, a.learn, "some");
+  const train = pick(MAPS.train, a.train, "some");
+  const fit = pick(MAPS.fit, a.fit, "near");
+  const industry = pick(MAPS.industry, a.industry, "flat");
+  const company = pick(MAPS.company, a.company, "mid");
+  const research = pick(MAPS.research, a.research, "shallow");
+  const leader = pick(MAPS.leader, a.leaderA, "normal");
+  const like = pick(MAPS.like, a.like, "okay");
+
+  const schMap = {
+    r5:   { days: 5,   ot: 0.5, label: "双休，几乎不加班" },
+    r5b:  { days: 5,   ot: 1.5, label: "双休，经常加班" },
+    r55:  { days: 5.5, ot: 1.5, label: "大小周" },
+    r6:   { days: 6,   ot: 1.0, label: "单休" },
+    r996: { days: 6,   ot: 3.0, label: "996" }
+  };
+  const sch = schMap[a.schedule] || schMap.r5;
+  const subsidy = Number(a.subsidy) || 0;
+
+  const payMonths = 12 + a.bonus;
+  const trialLoss = a.salary * (1 - tri.ratio) * tri.months;
+  const firstYear = a.salary * payMonths - trialLoss + subsidy * 12;
+
+  const workDays = Math.round(52 * sch.days - 11);
+  const commuteHours = workDays * a.commute * 2 / 60;
+  const workHours = workDays * (8 + sch.ot);
+  const totalHours = workHours + commuteHours;
+  const hourly = firstYear / totalHours;
+
+  const refHourly = city.ref * 13 / 2000;
+  const salaryScore = clamp(65 * hourly / refHourly, 0, 100);
+  const moneyScore = 0.68 * salaryScore + 0.32 * raise.score;
+
+  const dailyLoad = 8 + sch.ot + a.commute * 2 / 60;
+  const loadScore = clamp(100 - 9 * (dailyLoad - 9), 8, 100);
+  const otScore = sch.ot <= 0.6 ? Math.max(otPay.score, 88) : otPay.score;
+  const timeScore = 0.52 * loadScore + 0.20 * otScore + 0.28 * invis.score;
+
+  const trialScore = tri.ratio >= 1 ? 100 : (tri.ratio >= 0.8 ? 74 : 54);
+  const protectScore = 0.48 * soc.score + 0.24 * trialScore + 0.28 * contract.score;
+
+  const growthScore = 0.38 * learn.score + 0.24 * train.score + 0.38 * fit.score;
+
+  const companyDim = 0.36 * industry.score + 0.34 * company.score + 0.30 * research.score;
+
+  const peopleScore = 0.62 * leader.score + 0.38 * like.score;
+
+  const total = 0.24 * moneyScore + 0.15 * timeScore + 0.11 * protectScore + 0.15 * growthScore + 0.20 * companyDim + 0.15 * peopleScore;
+  const tier = CONFIG.tiers.find(t => total >= t.min) || CONFIG.tiers[CONFIG.tiers.length - 1];
+
+  const dims = [
+    { key: "money", name: "钱：真实时薪", score: moneyScore,
+      text: hourly >= refHourly
+        ? "把薪资、年终、补贴和试用期折扣全算进去，真实时薪 " + fmt(hourly, 1) + " 元/时，高于" + city.label + "的参考线（" + fmt(refHourly, 1) + " 元/时）。这一项不拖后腿。"
+        : "把薪资、年终、补贴和试用期折扣全算进去，真实时薪 " + fmt(hourly, 1) + " 元/时，低于" + city.label + "的参考线（" + fmt(refHourly, 1) + " 元/时）。工资看着还行，是被工时、试用期折扣或年终摊薄了。",
+      rows: [["税前月薪", fmt(a.salary, 0) + " 元/月"], ["一年发薪", fmt(payMonths, 1) + " 个月"], ["补贴折算", subsidy ? fmt(subsidy * 12, 0) + " 元/年" : "无"], ["试用期少拿", fmt(trialLoss, 0) + " 元"], ["首年税前收入", fmt(firstYear, 0) + " 元"], ["真实时薪", fmt(hourly, 1) + " 元/时（参考线 " + fmt(refHourly, 1) + "）"], ["涨薪预期", raise.label]] },
+    { key: "time", name: "时间：作息、加班与通勤", score: timeScore,
+      text: "你每天真正被工作占用的时间约 " + fmt(dailyLoad, 1) + " 小时（含加班与通勤），" + (dailyLoad > 11 ? "这个强度已经明显超出可持续范围，长期最先亏的是睡眠和身体。" : dailyLoad > 9.5 ? "强度偏高，周末很容易只想躺着，社交和学习都会被挤掉。" : "强度在应届生里算友好，下班后还有自己的时间。") + " 加班补偿：" + otPay.label + "；下班后消息：" + invis.label + "。",
+      rows: [["一年工作日", workDays + " 天"], ["每天在岗", fmt(8 + sch.ot, 1) + " 小时（含加班）"], ["单程通勤", a.commute + " 分钟"], ["一年通勤", fmt(commuteHours, 0) + " 小时"], ["全年投入", fmt(totalHours, 0) + " 小时"], ["加班补偿", otPay.label], ["下班后被找", invis.label]] },
+    { key: "protect", name: "保障：五险一金与合同", score: protectScore,
+      text: (soc.score >= 90 ? "五险一金足额交，这是 offer 里最实在的隐性收入。" : "五险一金这一项在打折（" + soc.label + "）。短期到手多几百，长期影响公积金贷款、医保和养老，签前最好问清楚基数。")
+        + (tri.ratio < 1 ? " 试用期 " + tri.months + " 个月打折，首年少拿约 " + fmt(trialLoss, 0) + " 元。" : " 没有试用期折扣。")
+        + (a.contract === "unk" ? " 合同你还没看过——服务期和违约金是应届生最容易踩的坑。" : contract.score < 60 ? " 合同有服务期或违约金，签前一定把条款看清。" : " 合同条款：" + contract.label + "。"),
+      rows: [["五险一金", soc.label], ["试用期", tri.label], ["试用期少拿", fmt(trialLoss, 0) + " 元"], ["合同与违约金", contract.label]] },
+    { key: "growth", name: "成长：能带走什么", score: growthScore,
+      text: growthScore >= 75 ? "有人带、有培训、方向也对口，这份工作积累的东西以后是能带走的。" : "成长这一项偏弱：带教、培训或方向至少缺了一块，意味着你可能要靠下班后的时间自己补。应届前两年是学习曲线最陡的时候，这个亏不好补。",
+      rows: [["带教", learn.label], ["培训/轮岗", train.label], ["方向对口", fit.label]] },
+    { key: "company", name: "行业与公司：你看清了吗", score: companyDim,
+      text: "行业：" + industry.label + "（" + fmt(industry.score, 0) + " 分）；公司底子：" + company.label + "（" + fmt(company.score, 0) + " 分）；你的了解程度：" + research.label + "（" + fmt(research.score, 0) + " 分）。"
+        + (research.score <= 55 ? " 这一项按保守值算——花半小时看看公司业务和员工评价、问问里面的人，这一项最多能涨 " + fmt(0.30 * (95 - research.score), 0) + " 分。" : ""),
+      rows: [["行业前景", industry.label], ["公司底子", company.label], ["你的了解程度", research.label], ["信息完整度", fmt(research.score, 0) + " 分"]] },
+    { key: "people", name: "人与感受：你想去吗", score: peopleScore,
+      text: (leader.score >= 80 ? "面试官/未来领导给人的感觉不错，愿意教你、不画饼，这是好信号。" : leader.score >= 60 ? "面试沟通正常，但谈不上特别加分——进去后跟谁、做什么，还要再看。" : "面试时就让你觉得在画饼、压价或者不舒服，这种直觉往往比薪资数字更准。")
+        + (like.score >= 75 ? " 你本身是愿意去的。" : " 你自己的意愿一般：如果钱和时间也不占优，这份工作会消耗得很快。"),
+      rows: [["领导/HR 印象", leader.label], ["主观意愿", like.label]] }
+  ];
+
+  const sorted = dims.slice().sort((x, y) => y.score - x.score);
+  const best = sorted[0], worst = sorted[sorted.length - 1], second = sorted[sorted.length - 2];
+
+  // 待核实清单
+  const unknown = [];
+  if(a.social === "unk") unknown.push("五险一金基数");
+  if(a.otPay === "unk" || a.otPay === "none") unknown.push("加班补偿");
+  if(a.contract === "unk") unknown.push("合同年限与违约金");
+  if(a.research === "none" || a.research === "shallow") unknown.push("公司和行业底细");
+
+  const tipOf = (key) => {
+    if(key === "money") return "你的真实时薪 " + fmt(hourly, 1) + " 元，低于" + city.label + "参考线。谈的时候别说“我觉得少”，直接说“按这个加班强度，我的时薪是 X，想聊一下转正涨幅或补贴”。";
+    if(key === "time") return "拖分的是时间：大小周、长通勤和隐形加班会把真实时薪一起拉低。能谈的是“加班频率、调休、加班费、下班后消息的边界”；谈不了就把它当作 1–2 年的跳板，别计划长待。";
+    if(key === "protect") return "保障是应届生最容易被忽略的一项。签前问三个问题：公积金按什么基数交、什么时候开始交、合同有没有服务期或违约金。答案要能写进录用通知。";
+    if(key === "growth") return "成长偏弱的工作，唯一的补偿是钱多或时间多。如果两样都没有，就算它“稳定”，也不值得你在应届这一年待。";
+    if(key === "company") return "行业和公司这一项拖分：别只看招聘页。去查公司主营和最近一年的业务动态，看员工评价，找一个在里面的人问两句；行业看不清就先当减分项。";
+    return "面试时的感觉和人这一项拖分：愿意教你的领导比多 1000 块更值钱。如果面试就画饼或让你不舒服，签前至少找未来的直属领导再聊一次。";
+  };
+
+  const tips = [];
+  if(unknown.length) tips.push("有 " + unknown.length + " 件事你还没弄清：" + unknown.join("、") + "。签之前打给 HR 问一遍，把答案截图或写在邮件里——口头说的都不算数。");
+  tips.push(tipOf(worst.key));
+  if(second.score < 62 && second.key !== worst.key) tips.push(tipOf(second.key));
+  tips.push(tier.advice);
+  if(tips.length < 3) tips.push("签之前把三样东西要到手：录用通知（写清薪资、岗位、地点）、劳动合同（看试用期、服务期、违约金）、五险一金基数说明——对不上就先别签。");
+  const finalTips = tips.slice(0, 4);
+
+  return { total, tier, dims, best, worst, tips: finalTips, city, hourly, refHourly, firstYear, trialLoss, workDays, totalHours, commuteHours, dailyLoad, payMonths, unknown };
+}
+
+/* ---------- 流程 ---------- */
+function show(id){ ["screen-cover","screen-quiz","screen-report"].forEach(s => $("#"+s).classList.toggle("hide", s !== id)); }
+
+function renderQuestion(){
+  const q = CONFIG.questions[state.idx];
+  if(!q) return;
+  $("#q-kicker").textContent = q.kicker || "";
+  $("#q-title").textContent = q.title;
+  $("#q-hint").textContent = q.hint || "";
+  $("#q-idx").textContent = (state.idx + 1) + " / " + CONFIG.questions.length;
+  $("#q-bar").style.width = ((state.idx + 1) / CONFIG.questions.length * 100) + "%";
+  const body = $("#q-body"); body.innerHTML = "";
+  const next = $("#btn-next"); next.classList.add("hide");
+  if(state.idx === 0) $("#btn-back").style.visibility = "hidden"; else $("#btn-back").style.visibility = "visible";
+
+  if(q.type === "choice"){
+    const wrap = document.createElement("div"); wrap.className = "opts";
+    optsOf(q).forEach(o => {
+      const b = document.createElement("button"); b.className = "opt" + (state.ans[q.id] === o.value ? " on" : "");
+      b.innerHTML = "<span>" + o.label + "</span>" + (o.hint ? "<small>" + o.hint + "</small>" : "");
+      b.onclick = () => { state.ans[q.id] = o.value; goNext(); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  } else {
+    const wrap = document.createElement("div"); wrap.className = "range-wrap";
+    const val = state.ans[q.id] !== undefined ? state.ans[q.id] : q.def;
+    state.ans[q.id] = val;
+    const label = document.createElement("div"); label.className = "range-val";
+    label.innerHTML = "<b id='rv'>" + (q.id === "salary" ? val.toLocaleString() : val) + "</b><span>" + q.unit + "</span>";
+    const input = document.createElement("input"); input.type = "range";
+    input.min = q.min; input.max = q.max; input.step = q.step; input.value = val;
+    input.oninput = () => {
+      let v = Number(input.value);
+      state.ans[q.id] = v;
+      const txt = q.id === "salary" ? v.toLocaleString() : v;
+      $("#rv").textContent = txt;
+    };
+    const ends = document.createElement("div"); ends.className = "q-range-ends";
+    ends.innerHTML = "<span>" + q.min + q.unit + "</span><span>" + q.max + q.unit + "</span>";
+    wrap.appendChild(label); wrap.appendChild(input); wrap.appendChild(ends);
+    body.appendChild(wrap);
+    next.classList.remove("hide"); next.textContent = (state.idx === CONFIG.questions.length - 1) ? "生成我的体检报告" : "下一题";
+  }
+}
+
+function goNext(){
+  if(state.idx >= CONFIG.questions.length - 1){ renderReport(); return; }
+  state.idx++; renderQuestion();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+function renderReport(){
+  CONFIG.questions.forEach(x => { if(state.ans[x.id] === undefined) state.ans[x.id] = defOf(x); });
+  const r = compute(state.ans);
+  const sc = Math.round(r.total);
+  const dimHTML = r.dims.map((d, i) => `
+    <div class="card">
+      <div class="no">0${i + 2}</div>
+      <h2>${d.name}</h2>
+      <div class="dimhead"><span class="s">${fmt(d.score, 0)}<small> / 100</small></span></div>
+      <div class="dimbar"><span style="width:${clamp(d.score, 2, 100)}%"></span></div>
+      <p>${d.text}</p>
+      <div class="rows">${d.rows.map(x => `<div class="row"><span class="k">${x[0]}</span><span class="v">${x[1]}</span></div>`).join("")}</div>
+    </div>`).join("");
+
+  const unknownRow = r.unknown.length ? `<div class="row"><span class="k">还没弄清</span><span class="v">${r.unknown.length} 项（见建议）</span></div>` : "";
+
+  $("#report-body").innerHTML = `
+    <div class="r-head">
+      <div class="l">
+        <div class="tag">OFFER CHECK · 20 题深度体检</div>
+        <h1>你的${CONFIG.subject}报告</h1>
+        <p>把这份 offer 拆成钱、时间、保障、成长、行业公司和人与感受，看它值不值得你签。</p>
+      </div>
+      <div class="r">
+        <div class="k">offer 综合分</div>
+        <div class="score">${sc}</div>
+        <div class="tier">${r.tier.name}</div>
+        <div class="note">满分 100</div>
+      </div>
+    </div>
+    <div class="stats3">
+      <div class="stat3"><div class="k">真实时薪</div><div class="v">${fmt(r.hourly, 1)}<small> 元</small></div><div class="d">首年收入 ÷ 全年投入</div></div>
+      <div class="stat3"><div class="k">首年实际到手</div><div class="v">${fmt(r.firstYear / 10000, 1)}<small> 万</small></div><div class="d">税前估算，已扣试用期折扣</div></div>
+      <div class="stat3"><div class="k">全年投入</div><div class="v">${fmt(r.totalHours, 0)}<small> 小时</small></div><div class="d">${r.workDays} 天 · 含加班通勤</div></div>
+    </div>
+    <div class="card">
+      <div class="no">01</div>
+      <h2>最终评估</h2>
+      <p>${r.tier.text}</p>
+      <div class="rows">
+        <div class="row"><span class="k">offer 综合分</span><span class="v">${sc} 分（${r.tier.name}）</span></div>
+        <div class="row"><span class="k">工作城市</span><span class="v">${r.city.label}</span></div>
+        <div class="row"><span class="k">评估口径</span><span class="v">6 维加权 · 满分 100</span></div>
+        ${unknownRow}
+      </div>
+    </div>
+    ${dimHTML}
+    <div class="card">
+      <div class="no">08</div>
+      <h2>最加分 / 最拖分</h2>
+      <div class="twocol">
+        <div class="tw"><div class="t">最加分</div><div class="n">${r.best.name}</div><p>${fmt(r.best.score, 0)} 分，是这份 offer 最值钱的地方。</p></div>
+        <div class="tw"><div class="t">最拖分</div><div class="n">${r.worst.name}</div><p>${fmt(r.worst.score, 0)} 分，签之前先处理它。</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="no">09</div>
+      <h2>给你的 ${r.tips.length} 条建议</h2>
+      ${r.tips.map((t, i) => `<div class="advice"><i>${i + 1}</i><p>${t}</p></div>`).join("")}
+    </div>
+    <div class="disclaimer">${CONFIG.disclaimer}<br>由 ${CONFIG.brand} 制作 · 趣味测算，非职业建议。</div>
+  `;
+
+  show("screen-report");
+  $("#bottombar").classList.remove("hide");
+  window.scrollTo({top:0, behavior:"instant"});
+  window.__result = r;
+}
+
+/* ---------- 海报 ---------- */
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+  let line = "", lines = [];
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxWidth && line){ lines.push(line); line = ch; if(lines.length === maxLines) break; }
+    else line += ch;
+  }
+  if(lines.length < maxLines && line) lines.push(line);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return lines.length;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function makePoster(){
+  const r = window.__result; if(!r) return null;
+  const W = 1080, H = 1440, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const FONT = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#0a1c18"); g.addColorStop(1, "#16483c");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W - 80, 140, 10, W - 80, 140, 560);
+  glow.addColorStop(0, "rgba(26,170,130,.42)"); glow.addColorStop(1, "rgba(26,170,130,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "600 28px " + FONT;
+  ctx.fillText("OFFER CHECK · 20 题 · 6 个维度", 78, 118);
+  ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.font = "800 58px " + FONT;
+  ctx.fillText("我的 offer 体检报告", 78, 206);
+
+  const sc = Math.round(r.total);
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 250px " + FONT;
+  ctx.fillText(String(sc), 68, 500);
+  const sw = ctx.measureText(String(sc)).width;
+  ctx.font = "800 70px " + FONT; ctx.fillText("分", 68 + sw + 18, 500);
+
+  ctx.font = "800 52px " + FONT;
+  const tw = ctx.measureText(r.tier.name).width + 56;
+  ctx.fillStyle = "rgba(26,170,130,.26)";
+  roundRect(ctx, 78, 552, tw, 86, 20); ctx.fill();
+  ctx.fillStyle = "#a4f0d6"; ctx.fillText(r.tier.name, 106, 612);
+
+  const stats = [
+    ["真实时薪", fmt(r.hourly, 1) + " 元"],
+    ["首年实际到手", fmt(r.firstYear / 10000, 1) + " 万"],
+    ["全年投入", fmt(r.totalHours, 0) + " 小时"]
+  ];
+  stats.forEach((s, i) => {
+    const x = 78 + i * 312;
+    ctx.fillStyle = "rgba(255,255,255,.08)"; roundRect(ctx, x, 690, 288, 180, 28); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.56)"; ctx.font = "500 28px " + FONT; ctx.fillText(s[0], x + 30, 748);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 52px " + FONT; ctx.fillText(s[1], x + 30, 826);
+  });
+
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = "600 44px " + FONT;
+  wrapText(ctx, "「" + r.tier.line + "」", 78, 960, 920, 66, 2);
+
+  ctx.fillStyle = "rgba(255,255,255,.62)"; ctx.font = "500 32px " + FONT;
+  ctx.fillText("最加分：" + r.best.name + " " + fmt(r.best.score, 0) + " 分", 78, 1096);
+  ctx.fillText("最拖分：" + r.worst.name + " " + fmt(r.worst.score, 0) + " 分", 78, 1156);
+
+  ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fillRect(78, 1258, 924, 2);
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 38px " + FONT;
+  ctx.fillText("你的 offer 值几分 →", 78, 1340);
+  ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "500 30px " + FONT;
+  ctx.textAlign = "right"; ctx.fillText(CONFIG.brand, 1002, 1340); ctx.textAlign = "left";
+
+  return cv.toDataURL("image/png");
+}
+
+function showPoster(){
+  const url = makePoster(); if(!url) return;
+  const mask = document.createElement("div"); mask.className = "poster-mask";
+  mask.innerHTML = `<img src="${url}" alt="分享海报"><div class="hint">长按图片保存到相册（电脑端可右键另存）</div><button class="close">关闭</button>`;
+  mask.querySelector(".close").onclick = () => mask.remove();
+  mask.addEventListener("click", e => { if(e.target === mask) mask.remove(); });
+  document.body.appendChild(mask);
+}
+
+/* ---------- 事件 ---------- */
+$("#btn-start").onclick = () => { state.idx = 0; show("screen-quiz"); renderQuestion(); };
+$("#btn-back").onclick = () => { if(state.idx > 0){ state.idx--; renderQuestion(); } };
+$("#btn-next").onclick = () => goNext();
+$("#btn-poster").onclick = showPoster;
+$("#btn-retry").onclick = () => { state.idx = -1; state.ans = {}; $("#bottombar").classList.add("hide"); show("screen-cover"); window.scrollTo(0,0); };
+$("#brand-name").textContent = CONFIG.brand;
+
+/* ---------- 演示模式：?demo=quiz / ?demo=report / ?demo=poster ---------- */
+(function(){
+  const m = (location.search || "").match(/demo=(\w+)/);
+  if(!m) return;
+  if(m[1] === "quiz"){ state.idx = 1; show("screen-quiz"); renderQuestion(); }
+  if(m[1] === "report" || m[1] === "poster"){
+    CONFIG.questions.forEach(q => { state.ans[q.id] = defOf(q); });
+    renderReport();
+    if(m[1] === "poster") setTimeout(showPoster, 60);
+  }
+})();
+</script>
+</body>
+</html>
