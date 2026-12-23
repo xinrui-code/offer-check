@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>读研到底值不值 · 20 题读研账本</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    background:#f8f5f1;color:#241a1c;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:480px;margin:0 auto;min-height:100vh;padding:14px 14px 96px;position:relative}
+  .hide{display:none!important}
+
+  .cover{padding:26px 6px 0}
+  .cover .eyebrow{font-size:12px;letter-spacing:.18em;color:#8a7a6e;font-weight:600}
+  .cover h1{font-size:34px;line-height:1.28;margin:10px 0 10px;letter-spacing:-.5px}
+  .cover h1 em{font-style:normal;color:#b0562a}
+  .cover .sub{font-size:15px;color:#5f5148;margin:0 0 18px}
+  .cover .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .cover .chip{font-size:12px;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid #ece2d9;color:#5f5148}
+  .cover .points{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+  .cover .pt{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3a2c28}
+  .cover .pt i{flex:0 0 20px;height:20px;border-radius:50%;background:#3d1a26;color:#fff;font-size:11px;font-style:normal;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:700;
+    background:#3d1a26;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+  .btn.wine{background:#b0562a}
+  .btn.ghost{background:#fff;color:#3d1a26;border:1px solid #e6dbd2}
+  .tiny{font-size:12px;color:#9a8b80;text-align:center;margin-top:10px}
+  .cover .brand{margin-top:28px;text-align:center;font-size:12px;color:#a8988c}
+
+  .q-top{display:flex;align-items:center;gap:10px;margin:8px 2px 14px}
+  .q-back{width:34px;height:34px;border-radius:50%;border:1px solid #e6dbd2;background:#fff;color:#3d1a26;font-size:16px;cursor:pointer}
+  .q-progress{flex:1;height:6px;border-radius:99px;background:#ece2d9;overflow:hidden}
+  .q-progress span{display:block;height:100%;width:0;background:#b0562a;border-radius:99px;transition:width .25s}
+  .q-idx{font-size:12px;color:#8a7a6e;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .q-card{background:#fff;border-radius:20px;padding:22px 18px 20px;box-shadow:0 6px 24px rgba(61,26,38,.06)}
+  .q-kicker{font-size:11px;letter-spacing:.14em;color:#b0562a;font-weight:700;margin-bottom:6px}
+  .q-title{font-size:21px;font-weight:800;line-height:1.42;margin:0 0 6px}
+  .q-hint{font-size:13px;color:#9a8b80;margin:0 0 16px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{border:1.5px solid #ece2d9;background:#fdfbf9;border-radius:14px;padding:13px 15px;font-size:15px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;color:#241a1c;gap:10px}
+  .opt:active{transform:scale(.99)}
+  .opt.on{border-color:#b0562a;background:#f9ede6;font-weight:700}
+  .opt small{color:#9a8b80;font-size:12px;font-weight:400;text-align:right;flex:0 0 auto}
+  .range-wrap{padding:8px 2px 2px}
+  .range-val{font-size:38px;font-weight:800;letter-spacing:-1px;color:#3d1a26;font-variant-numeric:tabular-nums}
+  .range-val span{font-size:15px;font-weight:500;color:#8a7a6e;margin-left:4px}
+  input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;background:#ece2d9;margin:18px 0 6px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#b0562a;
+    border:4px solid #fff;box-shadow:0 2px 8px rgba(61,26,38,.22)}
+  .q-range-ends{display:flex;justify-content:space-between;font-size:12px;color:#a8988c;margin-top:2px}
+  .q-next{margin-top:18px}
+
+  .r-head{background:linear-gradient(135deg,#26101a 0%,#4a2030 100%);border-radius:22px;padding:20px 18px 18px;color:#fff;
+    display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .r-head .l{flex:1;min-width:0}
+  .r-head .tag{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.62);font-weight:600}
+  .r-head h1{font-size:22px;line-height:1.32;margin:6px 0 8px;letter-spacing:-.3px;white-space:nowrap}
+  .r-head p{font-size:12px;line-height:1.65;color:rgba(255,255,255,.72);margin:0}
+  .r-head .r{flex:0 0 104px;text-align:left}
+  .r-head .r .k{font-size:11px;color:rgba(255,255,255,.66)}
+  .r-head .r .score{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+  .r-head .r .tier{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;
+    background:rgba(224,163,74,.26);color:#ffe0a8;border:1px solid rgba(224,163,74,.45);white-space:nowrap}
+  .r-head .r .note{font-size:10px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+
+  .stats3{display:flex;gap:8px;margin-bottom:12px}
+  .stat3{flex:1;background:#fff;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:0 4px 16px rgba(61,26,38,.05)}
+  .stat3 .k{font-size:11px;color:#9a8b80;margin-bottom:4px}
+  .stat3 .v{font-size:17px;font-weight:800;color:#3d1a26;line-height:1.25;font-variant-numeric:tabular-nums}
+  .stat3 .v small{font-size:11px;font-weight:500;color:#8a7a6e}
+  .stat3 .d{font-size:10px;color:#a8988c;margin-top:4px;line-height:1.4}
+
+  .card{background:#fff;border-radius:20px;padding:18px 16px 16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(61,26,38,.05)}
+  .card .no{font-size:11px;font-weight:800;color:#b0562a;letter-spacing:.08em}
+  .card h2{font-size:18px;margin:2px 0 10px;line-height:1.4}
+  .card p{font-size:14px;color:#3a2c28;margin:0 0 10px;line-height:1.75}
+  .rows{border-top:1px solid #f1e9e2;margin-top:6px;padding-top:4px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f7f2ed;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:#8a7a6e}
+  .row .v{font-weight:700;color:#3d1a26;font-variant-numeric:tabular-nums;text-align:right}
+  .dimbar{height:8px;border-radius:99px;background:#f1e9e2;margin:4px 0 12px;overflow:hidden}
+  .dimbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b0562a,#e0a34a)}
+  .ovrow{display:grid;grid-template-columns:58px 1fr 30px;align-items:center;gap:10px;margin-bottom:10px}
+  .ovrow:last-child{margin-bottom:2px}
+  .ovrow .nm{font-size:12.5px;color:#5f5148;font-weight:600}
+  .ovbar{height:8px;border-radius:99px;background:#f1e9e2;overflow:hidden}
+  .ovbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b0562a,#e0a34a)}
+  .ovrow .sc{font-size:12.5px;font-weight:800;text-align:right;color:#3d1a26;font-variant-numeric:tabular-nums}
+  .dimhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .dimhead .s{font-size:22px;font-weight:800;color:#3d1a26;font-variant-numeric:tabular-nums}
+  .dimhead .s small{font-size:12px;color:#9a8b80;font-weight:500}
+  .twocol{display:flex;gap:8px}
+  .twocol .tw{flex:1;background:#faf7f4;border-radius:14px;padding:11px 12px}
+  .twocol .tw .t{font-size:11px;color:#9a8b80;letter-spacing:.06em;font-weight:700;margin-bottom:4px}
+  .twocol .tw .n{font-size:15px;font-weight:800;color:#3d1a26;margin-bottom:4px}
+  .twocol .tw p{font-size:12px;line-height:1.6;color:#5f5148;margin:0}
+  .advice{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+  .advice i{flex:0 0 22px;height:22px;border-radius:50%;background:#b0562a;color:#fff;font-style:normal;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .advice p{margin:0;font-size:14px}
+  .disclaimer{font-size:11.5px;color:#9a8b80;line-height:1.7;padding:4px 6px 10px;text-align:justify}
+
+  .bottombar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(248,245,241,0) 0%,rgba(248,245,241,.94) 34%,#f8f5f1 100%);}
+  .bottombar .in{max-width:480px;margin:0 auto;display:flex;gap:9px}
+  .bottombar .btn{flex:1}
+
+  .poster-mask{position:fixed;inset:0;background:rgba(22,8,14,.84);z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px;overflow:auto}
+  .poster-mask img{width:min(78vw,340px);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block}
+  .poster-mask .hint{color:#fff;font-size:13px;margin-top:14px;opacity:.85;text-align:center}
+  .poster-mask .close{margin-top:12px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:9px 22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="screen-cover" class="cover">
+    <div class="eyebrow">GRADUATE SCHOOL · 读研这笔账，先算再定</div>
+    <h1>读研这件事<br><em>到底值不值</em>？</h1>
+    <p class="sub">学费、生活费、少赚的工资、能拿到的奖助，和毕业后的起薪差——一次算清楚。20 道题，约 3 分钟，决定之前先看这笔账。</p>
+    <div class="chips">
+      <span class="chip">钱 · 投入回本</span><span class="chip">门槛 · 要不要求硕士</span><span class="chip">动机 · 为什么读</span>
+      <span class="chip">处境 · 路径成本</span><span class="chip">条件 · 撑不撑得住</span><span class="chip">去向 · 读完能去哪</span>
+    </div>
+    <div class="points">
+      <div class="pt"><i>1</i><span>净投入：学费 + 生活费 + 少赚的工资 − 奖助</span></div>
+      <div class="pt"><i>2</i><span>回本要几年？硕士起薪溢价多少？</span></div>
+      <div class="pt"><i>3</i><span>六维打分，附最加分 / 最拖分和 N 条建议</span></div>
+    </div>
+    <button class="btn" id="btn-start">开始算账 · 约 3 分钟</button>
+    <p class="tiny">20 题 · 6 个维度 · 全部在手机上完成，不上传任何信息<br>趣味测算 · 非投资 / 职业建议 · 数字由你填写</p>
+    <p class="brand">由 <span id="brand-name">@芋圆葡萄</span> 制作</p>
+  </section>
+
+  <section id="screen-quiz" class="hide">
+    <div class="q-top">
+      <button class="q-back" id="btn-back" aria-label="上一题">‹</button>
+      <div class="q-progress"><span id="q-bar"></span></div>
+      <div class="q-idx" id="q-idx">1 / 20</div>
+    </div>
+    <div class="q-card">
+      <div class="q-kicker" id="q-kicker"></div>
+      <h2 class="q-title" id="q-title"></h2>
+      <p class="q-hint" id="q-hint"></p>
+      <div id="q-body"></div>
+      <button class="btn q-next hide" id="btn-next">下一题</button>
+    </div>
+  </section>
+
+  <section id="screen-report" class="hide">
+    <div id="report-body"></div>
+  </section>
+
+</div>
+
+<div class="bottombar hide" id="bottombar">
+  <div class="in">
+    <button class="btn wine" id="btn-poster">保存分享图</button>
+    <button class="btn ghost" id="btn-retry" style="flex:0 0 110px;font-size:15px;white-space:nowrap">再测一次</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. 你只需要改这个 CONFIG
+   ========================================================= */
+const CONFIG = {
+  brand: "@芋圆葡萄",
+  subject: "读研性价比",
+
+  // 20 题 · 6 个维度：钱 / 门槛 / 动机 / 处境 / 条件 / 去向
+  questions: [
+    { id: "school", type: "choice", kicker: "Q1 · 平台", title: "你考上（或目标）的学校是什么档次？", hint: "按你最有把握的那一档选，别按最好的情况选。",
+      options: [
+        { label: "顶尖 985（清北复交这一档）", value: 100, hint: "平台本身值钱" },
+        { label: "普通 985 / 头部 211",        value: 88,  hint: "简历关好过" },
+        { label: "普通 211",                   value: 76,  hint: "中规中矩" },
+        { label: "双非一本",                   value: 60,  hint: "看专业" },
+        { label: "双非二本 / 调剂",            value: 46,  hint: "要想清楚" }
+      ] },
+    { id: "years", type: "choice", kicker: "Q2 · 时间", title: "读几年？", hint: "学制决定你少赚几年钱。",
+      options: [
+        { label: "2 年（部分专硕）", value: 2,   hint: "最省时间" },
+        { label: "2.5 年",           value: 2.5, hint: "少数院校" },
+        { label: "3 年（学硕 / 多数专硕）", value: 3, hint: "最常见" }
+      ] },
+
+    { id: "tuition", type: "slider", kicker: "Q3 · 钱", title: "学费 + 住宿，平均一年多少？", hint: "学硕一般 8000 上下；专硕从一万到十几万都有，按目标院校的招生简章填。", min: 4000, max: 80000, step: 1000, def: 10000, unit: "元/年" },
+    { id: "living",  type: "slider", kicker: "Q4 · 钱", title: "读研期间，生活费一年大概多少？", hint: "吃饭、租房、交通、社交，粗略估一个。", min: 0, max: 60000, step: 1000, def: 18000, unit: "元/年" },
+    { id: "under",   type: "slider", kicker: "Q5 · 钱", title: "本科毕业直接工作，预计月薪多少？", hint: "按你能拿到的中位数估，别按最理想的那个 offer。", min: 3000, max: 20000, step: 500, def: 6000, unit: "元/月" },
+    { id: "master",  type: "slider", kicker: "Q6 · 钱", title: "硕士毕业后，预计月薪多少？", hint: "同城同类岗位、硕士起薪的常见水平。", min: 4000, max: 40000, step: 500, def: 9000, unit: "元/月" },
+    { id: "aid",     type: "slider", kicker: "Q7 · 钱", title: "读研期间，一年能拿到多少奖助 / 补贴 / 兼职收入？", hint: "国家助学金、学业奖学金、助研助教、导师补贴、兼职都算上。按目标院校的实际情况估。", min: 0, max: 60000, step: 1000, def: 8000, unit: "元/年" },
+
+    { id: "need", type: "choice", kicker: "Q8 · 门槛", title: "目标行业 / 岗位对学历的要求是？", hint: "去招聘软件搜 10 个目标岗位的 JD，看学历要求那一栏，最准。",
+      options: [
+        { label: "目标岗位必须硕士起步", value: 100, hint: "门槛就是门票" },
+        { label: "硕士优先，本科也能投", value: 78,  hint: "加分项" },
+        { label: "本科就够用",           value: 45,  hint: "学历不是瓶颈" },
+        { label: "不清楚，没查过",       value: 58,  hint: "先去看招聘 JD" }
+      ] },
+
+    { id: "motive", type: "choice", kicker: "Q9 · 动机", title: "你读研最主要的原因是什么？", hint: "凭第一反应选，不用挑好听的。",
+      options: [
+        { label: "真心想钻这个方向",         value: 92, hint: "读得下去" },
+        { label: "想换个更好的方向 / 转行",  value: 76, hint: "跳板" },
+        { label: "拿个更高的学历门槛",       value: 66, hint: "通行证" },
+        { label: "还不太想面对找工作",       value: 34, hint: "缓三年" }
+      ] },
+    { id: "parent", type: "choice", kicker: "Q10 · 动机", title: "读研这件事，主要是谁的主意？", hint: "这题决定这三年你是为自己读，还是为别人读。",
+      options: [
+        { label: "完全是我自己的决定",       value: 100, hint: "最稳" },
+        { label: "自己想读，家里也支持",     value: 90,  hint: "很顺" },
+        { label: "家里希望我读",             value: 58,  hint: "要确认自己" },
+        { label: "跟着同学一起考 / 没想好",  value: 40,  hint: "先想清楚" }
+      ] },
+    { id: "worry", type: "choice", kicker: "Q11 · 动机", title: "如果不读研、直接去工作，你最担心什么？", hint: "如实选，这一项会帮你看清读研是在“要什么”还是“躲什么”。",
+      options: [
+        { label: "学历不够，好岗位进不去",         value: 88, hint: "门槛" },
+        { label: "本科直接工作拿不到好起薪",       value: 82, hint: "钱" },
+        { label: "还没想好做什么，先读着",         value: 52, hint: "缓一缓" },
+        { label: "其实不太担心，就是不想现在工作", value: 38, hint: "逃避" }
+      ] },
+
+    { id: "path", type: "choice", kicker: "Q12 · 处境", title: "你属于哪种情况？", hint: "不同处境，机会成本不一样。",
+      options: [
+        { label: "应届，一次考",         value: 100, hint: "成本最低" },
+        { label: "跨专业考",             value: 78,  hint: "难度高一些" },
+        { label: "二战",                 value: 60,  hint: "又一年成本" },
+        { label: "边工作边考（非全）",   value: 72,  hint: "钱照赚" }
+      ] },
+    { id: "grasp", type: "choice", kicker: "Q13 · 处境", title: "这次考研，你目前的实际状态是？", hint: "按现在的真实把握选，不是按“希望如此”选。",
+      options: [
+        { label: "已经上岸（保研 / 拟录取）", value: 100, hint: "落地了" },
+        { label: "估分稳进面",               value: 86,  hint: "有底气" },
+        { label: "擦线，看国家线 / 院校线",   value: 60,  hint: "写三档预案" },
+        { label: "悬，可能在找调剂",         value: 42,  hint: "先做保底" },
+        { label: "还没考 / 之后才考",         value: 74,  hint: "来得及" }
+      ] },
+
+    { id: "money", type: "choice", kicker: "Q14 · 条件", title: "读研这几年的花销，对你家压力大吗？", hint: "如实选，这一项会影响结论。",
+      options: [
+        { label: "完全不紧张", value: 100, hint: "家里支持" },
+        { label: "有点压力",   value: 76,  hint: "能撑住" },
+        { label: "比较吃力",   value: 50,  hint: "要算细账" },
+        { label: "要贷款 / 借", value: 28, hint: "压力最大" }
+      ] },
+    { id: "familyPrice", type: "choice", kicker: "Q15 · 条件", title: "读研这几年，你的生活水平会是？", hint: "钱的压力最终会落到日常怎么过。",
+      options: [
+        { label: "不影响，该吃吃该花花",   value: 100, hint: "没负担" },
+        { label: "紧一点，但能接受",       value: 78,  hint: "正常" },
+        { label: "要很省，压力明显",       value: 60,  hint: "要盘算" },
+        { label: "得靠打工 / 贷款才撑得住", value: 40, hint: "最紧" }
+      ] },
+    { id: "familyAtt", type: "choice", kicker: "Q16 · 条件", title: "家里对你读研的态度是？", hint: "反对不一定是坏事，但会影响你三年的心理负担。",
+      options: [
+        { label: "全力支持",           value: 100, hint: "后盾稳" },
+        { label: "中立，看我自己",     value: 82,  hint: "自己拿主意" },
+        { label: "希望我早点工作赚钱", value: 56,  hint: "有拉扯" },
+        { label: "明确反对",           value: 36,  hint: "要谈清楚" }
+      ] },
+
+    { id: "dirFit", type: "choice", kicker: "Q17 · 去向", title: "你想读的专业方向，和以后想干的工作对口吗？", hint: "很多人读研读完发现方向和工作是两回事。",
+      options: [
+        { label: "完全对口，读完就干这行", value: 100, hint: "直路" },
+        { label: "沾边，靠它转个方向",     value: 78,  hint: "跳板" },
+        { label: "不太对口，只是想要个学历", value: 56, hint: "只买门票" },
+        { label: "没想过，先考上再说",     value: 40,  hint: "要想想" }
+      ] },
+    { id: "mentor", type: "choice", kicker: "Q18 · 去向", title: "目标方向有靠谱的导师 / 团队带你吗？", hint: "导师的往届去向和做人方式，比学校排名更影响你三年。",
+      options: [
+        { label: "有明确导师，口碑不错", value: 100, hint: "最理想" },
+        { label: "在联系，还没定",       value: 72,  hint: "抓紧" },
+        { label: "入学再分导师",         value: 60,  hint: "看运气" },
+        { label: "没想过 / 不清楚",       value: 46,  hint: "现在问" }
+      ] },
+    { id: "internPlan", type: "choice", kicker: "Q19 · 去向", title: "读研期间，实习或项目你有打算吗？", hint: "混三年和做项目，毕业是两个价。",
+      options: [
+        { label: "有明确规划（什么时候、做什么）", value: 100, hint: "清楚" },
+        { label: "想过，但没定",                   value: 72,  hint: "常见" },
+        { label: "打算跟着课题组走",               value: 68,  hint: "看课题" },
+        { label: "没想过",                         value: 46,  hint: "要想想" }
+      ] },
+    { id: "alumni", type: "choice", kicker: "Q20 · 去向", title: "这个专业师兄师姐的毕业去向，你了解吗？", hint: "问过真人比看一百篇经验贴有用。",
+      options: [
+        { label: "问过，去向很清楚",   value: 96, hint: "一手信息" },
+        { label: "查过就业报告",       value: 76, hint: "做过功课" },
+        { label: "只知道个大概",       value: 58, hint: "信息有限" },
+        { label: "完全不了解",         value: 40, hint: "现在补" }
+      ] }
+  ],
+
+  // 每个 id 的默认值（演示模式 / 漏填兜底）
+  defaults: {
+    school: 76, years: 3, tuition: 10000, living: 18000, under: 6000, master: 9000, aid: 8000,
+    need: 78, motive: 66, parent: 90, worry: 82, path: 100, grasp: 74,
+    money: 76, familyPrice: 78, familyAtt: 82,
+    dirFit: 78, mentor: 72, internPlan: 72, alumni: 58
+  },
+
+  // 五档结论
+  tiers: [
+    { min: 85, name: "很值，去读",   text: "按你填的数，这笔账算得过来，而且门槛、动机、条件、去向都站在你这边。只要你自己是真的想读，不用再犹豫。", line: "钱算得过来，你自己也想去，那就去。", advice: "把学费和生活费按年列个表，确认钱够；入学前找师兄师姐要两份培养方案和就业去向，心里更有底。" },
+    { min: 72, name: "值得读",       text: "整体划算，有两三项稍弱，但不算硬伤。它值不值得，取决于你进去之后怎么读——混三年和做项目，出来是两个价。", line: "划得来，但值多少要看你进去怎么读。", advice: "开学前定两件事：研一结束前拿到一次实习；论文方向和目标岗位对得上。别把三年过成“又一个本科”。" },
+    { min: 58, name: "看你怎么读",   text: "账算得比较勉强：回本不快，溢价一般，或者有某一维明显在拖后腿。它不一定不值得，但你得清楚自己读它是为了什么——如果是门槛或兴趣，那别只用钱衡量它；如果只是为了“缓三年”，要小心。", line: "账算得勉强，值不值看你拿它干什么。", advice: "给自己写下来读研的三个目标（要具体到能验收：拿到什么实习、什么证、什么 offer），每年回头看一次。" },
+    { min: 44, name: "要再算算",     text: "按你填的数，这笔账算得比较吃力：成本压得重，回本线拉得很长，或者动机、去向、条件里有明显的空白。建议先别急着决定，把三件事重新核实：目标岗位是不是真要硕士、学费生活费是不是估低了、本科直接工作到底能拿多少。", line: "这笔账有点重，先把数字核实一遍。", advice: "去招聘软件搜 10 个目标岗位的 JD，看学历要求那一栏；再找 2 个在读师兄师姐问真实花销和就业情况。数字变了，结论可能就变了。" },
+    { min: 0,  name: "先去工作更好", text: "按你填的数，读研的投入很难在合理年限内赚回来，而且动机、条件或去向有明显短板。不是说不能读——但如果你要读，得为钱以外的理由读，并且提前想好底线。", line: "投入很难赚回来，除非你要的是钱以外的理由。", advice: "先工作再读，也是一条路：很多院校有不脱产的非全、也有人在职考研。给自己一个明确期限，别用“再考一年”拖成两年三年。" }
+  ],
+
+  disclaimer: "本结果完全基于你填写的月薪、学费、花销与奖助估算，不含个税、奖助学金具体政策差异，也不代表任何院校的录取可能；回本年限是简单除法、未折现。不构成投资、职业或升学建议，请结合自身情况判断，并以目标院校招生简章为准。"
+};
+
+/* =========================================================
+   2. 以下为逻辑与界面，一般不需要改
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const state = { idx: -1, ans: {} };
+const QMAP = {};
+CONFIG.questions.forEach(q => { QMAP[q.id] = q; });
+
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function fmt(n, d){ return Number(n).toFixed(d === undefined ? 0 : d); }
+function optsOf(q){ return q.options || []; }
+function defOf(q){
+  if(q.def !== undefined) return q.def;
+  if(CONFIG.defaults[q.id] !== undefined) return CONFIG.defaults[q.id];
+  const o = optsOf(q)[0]; return o ? o.value : 0;
+}
+function pickOpt(id, v){
+  const q = QMAP[id]; const list = q ? (q.options || []) : [];
+  return list.find(o => o.value === v) || list[0] || { label: "—", value: 0 };
+}
+
+/* 启动自检：选择题必须有选项，防止“某题点进去是空的” */
+(function validate(){
+  CONFIG.questions.forEach((q, i) => {
+    if(q.type === "choice" && optsOf(q).length === 0) console.error("题目缺少选项：", i + 1, q.id);
+  });
+})();
+
+/* ---------- 计算 ---------- */
+function compute(a){
+  const school = pickOpt("school", a.school);
+  const years = a.years;
+  const need = pickOpt("need", a.need);
+  const motive = pickOpt("motive", a.motive);
+  const parent = pickOpt("parent", a.parent);
+  const worry = pickOpt("worry", a.worry);
+  const path = pickOpt("path", a.path);
+  const grasp = pickOpt("grasp", a.grasp);
+  const money = pickOpt("money", a.money);
+  const familyPrice = pickOpt("familyPrice", a.familyPrice);
+  const familyAtt = pickOpt("familyAtt", a.familyAtt);
+  const dirFit = pickOpt("dirFit", a.dirFit);
+  const mentor = pickOpt("mentor", a.mentor);
+  const internPlan = pickOpt("internPlan", a.internPlan);
+  const alumni = pickOpt("alumni", a.alumni);
+
+  const tuitionTotal = a.tuition * years;
+  const livingTotal = a.living * years;
+  const aidTotal = a.aid * years;
+  const underYear = a.under * 12;
+  const masterYear = a.master * 12;
+  const oppTotal = underYear * years;                 // 少赚的工资
+  const grossCost = tuitionTotal + livingTotal + oppTotal;
+  const netCost = Math.max(grossCost - aidTotal, 0);  // 净投入
+  const gain = masterYear - underYear;                // 一年多赚多少
+  const premium = masterYear / Math.max(underYear, 1);
+  const payback = gain > 0 ? netCost / gain : Infinity;
+
+  const payScore = gain <= 0 ? 8 : clamp(96 - (payback - 2) * 9, 6, 100);
+  const needScore = need.value;
+  const motiveScore = 0.45 * motive.value + 0.25 * parent.value + 0.30 * worry.value;
+  const pathScore = 0.62 * path.value + 0.38 * grasp.value;
+  const condScore = 0.40 * money.value + 0.30 * familyPrice.value + 0.30 * familyAtt.value;
+  const futureScore = 0.25 * dirFit.value + 0.20 * mentor.value + 0.20 * internPlan.value + 0.15 * alumni.value + 0.20 * school.value;
+
+  const total = 0.26 * payScore + 0.16 * needScore + 0.14 * motiveScore + 0.14 * pathScore + 0.12 * condScore + 0.18 * futureScore;
+  const tier = CONFIG.tiers.find(t => total >= t.min) || CONFIG.tiers[CONFIG.tiers.length - 1];
+
+  /* --- 各维度文案 --- */
+  const payText = gain <= 0
+    ? "按你填的数，硕士毕业的月薪并不比本科高。这种情况下，读研花掉的钱和少赚的工资，只能靠“门槛”或“兴趣”来回报，账面上是算不回的。"
+    : (payback <= 4
+      ? "按你填的数，读研的净投入约 " + fmt(netCost / 10000, 1) + " 万（学费 + 生活费 + 少赚的 − 奖助），工作后 " + fmt(payback, 1) + " 年左右能赚回来。这笔账划得来。"
+      : "读研的净投入约 " + fmt(netCost / 10000, 1) + " 万（学费 + 生活费 + 少赚的 − 奖助），按硕士每年比本科多赚 " + fmt(gain / 10000, 1) + " 万算，要 " + fmt(payback, 1) + " 年才回本。回本线偏长，得有心理准备。");
+
+  let motiveText = motiveScore >= 85 ? "你是真心想学这个方向，这种动机最扛得住读研的枯燥，也最容易在三年里做出东西。"
+    : motiveScore >= 70 ? "你把读研当作跳板或通行证——这很现实，只要目标清楚，跳板也能跳得很远。"
+    : "你更像是“还不想面对找工作”。这很常见，不丢人；但三年后要面对的，是同一个问题加上更高的年龄，并不会自动变简单。";
+  if(parent.value <= 60 && motiveScore >= 70) motiveText += " 另外，这个决定里家里的分量比较重——记得确认这也是你自己想要的。";
+  if(worry.value <= 52 && motive.value >= 66) motiveText += " 你对“不读研直接工作”的担心不算强，说明读研更多是想要点什么，而不是逃避。";
+
+  let pathText = path.value >= 90 ? "应届一次考，时间成本最低，这是最划算的读研路径。" 
+    : path.value >= 70 ? "跨考或非全：路径本身不亏，但你得接受额外的难度或更少的校园时间。"
+    : "二战的代价是整整一年：少赚一年工资、少一年工龄，还要再扛一次不确定。给自己一个明确的止损点。";
+  pathText += grasp.value >= 86 ? " 你目前的把握不错（上岸 / 估分稳），把精力放在复试、选方向和提前联系导师上。"
+    : grasp.value >= 60 ? " 你现在还在中间状态（擦线 / 还没考），三档预案先写好，别等出分再想。"
+    : " 你现在处境偏悬（擦线 / 可能调剂），先做保底：一边看调剂，一边投春招，手里有选择再决定。";
+
+  let condText = condScore >= 85 ? "钱和家里都不是障碍，这是很好的底子。"
+    : condScore >= 65 ? "有点压力但不致命。尽量把奖助学金、助学贷款和兼职的收入提前算进预算。"
+    : condScore >= 50 ? "压力偏大。先算清楚每年的缺口是多少、谁来兜底、读完能不能还得上。"
+    : "压力已经压到日常生活了。先别急着替家里做决定——把缺口、兜底人和还款计划摆到桌面上谈一次。";
+  if(familyAtt.value <= 56) condText += " 家里态度偏保守，读研前最好谈清楚：钱怎么分担，毕业后怎么打算。";
+
+  const futureText = futureScore >= 85 ? "方向对口、导师清楚、实习和去向都有数——读完这三年，简历上大概率能多出东西。"
+    : futureScore >= 70 ? "大方向清楚，个别环节（导师 / 实习 / 师兄师姐去向）还欠一点，入学前补上就行。"
+    : futureScore >= 55 ? "去向这一维偏弱：方向、导师、实习、师兄师姐去向里有多项是“没想过”。读研三年，混过去和做出东西，出来是两个价。"
+    : "读完能去哪，你现在几乎没有答案。先别急着谈值不值——把“毕业时想拿到什么”写下来，再回头看这笔账。";
+
+  const dims = [
+    { key: "pay", short: "钱", name: "钱：投入与回本", score: payScore, text: payText,
+      rows: [
+        ["学费 + 住宿", fmt(tuitionTotal / 10000, 1) + " 万（" + fmt(a.tuition, 0) + " × " + years + " 年）"],
+        ["生活费", fmt(livingTotal / 10000, 1) + " 万"],
+        ["这几年少赚的", fmt(oppTotal / 10000, 1) + " 万"],
+        ["奖助 / 兼职抵掉", "− " + fmt(aidTotal / 10000, 1) + " 万"],
+        ["读研净投入", fmt(netCost / 10000, 1) + " 万"],
+        ["回本年限", gain > 0 ? fmt(payback, 1) + " 年" : "算不回"],
+        ["起薪溢价", (premium >= 1 ? "+" : "") + fmt((premium - 1) * 100, 0) + "%"]
+      ] },
+    { key: "need", short: "门槛", name: "门槛：这个学历是不是必需", score: needScore,
+      text: needScore >= 90 ? "目标岗位把硕士写进了硬门槛，那这张文凭就是门票，不用拿回本年限去衡量它。"
+        : needScore >= 70 ? "硕士是加分项，不是门票：同等岗位上，硕士更容易过简历关，但本科也不是完全没机会。"
+        : needScore >= 55 ? "你还没确认目标岗位要不要硕士。先去招聘软件搜 10 个 JD，看学历要求那一栏，再回来重算一次。"
+        : "目标岗位本科就够用，学历不是你的瓶颈。这种情况下读研，买的主要是“长期天花板”和“转换方向”的机会，不是起薪。",
+      rows: [["目标岗位要求", need.label], ["门槛得分", fmt(needScore, 0) + " 分"]] },
+    { key: "motive", short: "动机", name: "动机：你到底为什么读", score: motiveScore,
+      text: motiveText,
+      rows: [["主要目的", motive.label], ["谁的主意", parent.label], ["不读研最担心", worry.label], ["动机得分", fmt(motiveScore, 0) + " 分"]] },
+    { key: "path", short: "处境", name: "处境：你的路径成本", score: pathScore,
+      text: pathText,
+      rows: [["你的情况", path.label], ["目前把握", grasp.label], ["处境得分", fmt(pathScore, 0) + " 分"]] },
+    { key: "cond", short: "条件", name: "条件：撑不撑得住", score: condScore,
+      text: condText,
+      rows: [["经济压力", money.label], ["生活水平", familyPrice.label], ["家里态度", familyAtt.label], ["条件得分", fmt(condScore, 0) + " 分"]] },
+    { key: "future", short: "去向", name: "去向：读完能去哪", score: futureScore,
+      text: futureText,
+      rows: [["方向与工作", dirFit.label], ["导师 / 团队", mentor.label], ["实习规划", internPlan.label], ["师兄师姐去向", alumni.label], ["院校平台", school.label], ["去向得分", fmt(futureScore, 0) + " 分"]] }
+  ];
+
+  const sorted = dims.slice().sort((x, y) => y.score - x.score);
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+
+  /* --- 建议 --- */
+  const tips = [];
+  if(gain <= 0) tips.push("硕士起薪没有比本科高，说明你选的这个专业 / 岗位不吃学历。要么换一个硕士溢价明显的方向，要么接受“读它不为钱”——那就用门槛或兴趣来给它定价。");
+  if(gain > 0 && payback > 7) tips.push("回本要 " + fmt(payback, 1) + " 年，差不多是读研年限的两倍多。可以做的两件事：把目标院校的学费和奖助问准一点（专硕差别很大），以及找一个硕士起薪明显更高的目标岗位。");
+  if(a.aid <= 3000) tips.push("你把奖助填得很低。多数全日制硕士有国家助学金、学业奖学金和助研津贴，金额和覆盖面看院校的招生简章——先去查清楚，这部分能直接抵掉一大块成本。");
+  if(needScore <= 60) tips.push("“" + need.label + "”是最容易被高估的理由。现在就去招聘软件，搜 10 个你想去的岗位，把学历要求那一栏截图下来——如果 8 个以上写“本科及以上”，你就要重新想为什么要读。");
+  if(motiveScore <= 60) tips.push("“还不想找工作”是很多人的真实想法，但它不是读研的理由，只是推迟问题。试着做一次秋招 / 春招投递，哪怕不打算去——手里有一个 offer 之后再做决定，心态会完全不一样。");
+  if(parent.value <= 60) tips.push("读研主要是家里的期望。这不算错，但三年是你自己坐教室。把“我读研要拿到什么”写下来，不然容易读成给家里交差。");
+  if(path.value <= 65) tips.push("二战要给自己划线：只这一次，还是最多再一年？提前写下“如果两次都没上，我接受备选方案 B”，别让自己陷在无限期的“再试一次”。");
+  if(grasp.value <= 60) tips.push("按你现在的状态（擦线 / 可能调剂），先写三档预案：进面怎么办、擦线怎么办、差得远怎么办。每条只写一句下一步，出分后照着做，别临时抓瞎。");
+  if(condScore <= 62) tips.push("算清每年缺口：学费 + 生活费 −（奖助 + 实习收入）。如果缺口需要借，先问自己毕业后多久能还清。");
+  if(dirFit.value <= 60) tips.push("方向不太对口、只是想要个学历，那读研的回报基本全靠“门槛”这一项——先去招聘软件搜 10 个目标岗位，确认学历那一栏真的卡硕士。");
+  if(mentor.value <= 60) tips.push("导师 / 团队还没定。多问问在读生的真实评价（尤其往届去向），这比学校排名更影响你三年。");
+  if(internPlan.value <= 60) tips.push("读研期间的实习 / 项目还没打算。三年过得快，研一就把“毕业时简历上要有什么”写下来，倒推每年要做什么。");
+  if(alumni.value <= 58) tips.push("师兄师姐的毕业去向你了解得少。去学院官网看就业报告，再找 2 个直系学长学姐聊 10 分钟，比看 100 篇经验贴有用。");
+  if(tips.length < 3) tips.push(tier.advice);
+  const spores = [
+    "结论和数字都会变：隔半年把目标院校的学费、奖助和目标岗位的起薪重新填一遍，看看这笔账是不是还成立。",
+    "把目标院校的招生简章翻到奖学金那一页：学业奖学金的覆盖面、助研津贴、学费减免，能抵掉的部分别凭印象估。",
+    "找 2 个直系学长学姐各聊 10 分钟，问三个问题：一年实际花多少、老师带不带、毕业都去了哪。"
+  ];
+  for(let i = 0; tips.length < 3 && i < spores.length; i++) if(tips.indexOf(spores[i]) < 0) tips.push(spores[i]);
+
+  if(tips.length > 8) tips.length = 8;
+  return { total, tier, dims, best, worst, tips, school, years, netCost, grossCost, aidTotal, oppTotal, tuitionTotal, livingTotal, gain, premium, payback, underYear, masterYear, grasp };
+}
+
+/* ---------- 流程 ---------- */
+function show(id){ ["screen-cover","screen-quiz","screen-report"].forEach(s => $("#"+s).classList.toggle("hide", s !== id)); }
+
+function renderQuestion(){
+  const q = CONFIG.questions[state.idx];
+  if(!q) return;
+  $("#q-kicker").textContent = q.kicker || "";
+  $("#q-title").textContent = q.title;
+  $("#q-hint").textContent = q.hint || "";
+  $("#q-idx").textContent = (state.idx + 1) + " / " + CONFIG.questions.length;
+  $("#q-bar").style.width = ((state.idx + 1) / CONFIG.questions.length * 100) + "%";
+  const body = $("#q-body"); body.innerHTML = "";
+  const next = $("#btn-next"); next.classList.add("hide");
+  if(state.idx === 0) $("#btn-back").style.visibility = "hidden"; else $("#btn-back").style.visibility = "visible";
+
+  if(q.type === "choice"){
+    const wrap = document.createElement("div"); wrap.className = "opts";
+    optsOf(q).forEach(o => {
+      const b = document.createElement("button"); b.className = "opt" + (state.ans[q.id] === o.value ? " on" : "");
+      b.innerHTML = "<span>" + o.label + "</span>" + (o.hint ? "<small>" + o.hint + "</small>" : "");
+      b.onclick = () => { state.ans[q.id] = o.value; goNext(); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  } else {
+    const wrap = document.createElement("div"); wrap.className = "range-wrap";
+    const val = state.ans[q.id] !== undefined ? state.ans[q.id] : q.def;
+    state.ans[q.id] = val;
+    const label = document.createElement("div"); label.className = "range-val";
+    label.innerHTML = "<b id='rv'>" + Number(val).toLocaleString() + "</b><span>" + q.unit + "</span>";
+    const input = document.createElement("input"); input.type = "range";
+    input.min = q.min; input.max = q.max; input.step = q.step; input.value = val;
+    input.oninput = () => { state.ans[q.id] = Number(input.value); $("#rv").textContent = Number(input.value).toLocaleString(); };
+    const ends = document.createElement("div"); ends.className = "q-range-ends";
+    ends.innerHTML = "<span>" + Number(q.min).toLocaleString() + q.unit + "</span><span>" + Number(q.max).toLocaleString() + q.unit + "</span>";
+    wrap.appendChild(label); wrap.appendChild(input); wrap.appendChild(ends);
+    body.appendChild(wrap);
+    next.classList.remove("hide"); next.textContent = (state.idx === CONFIG.questions.length - 1) ? "生成我的报告" : "下一题";
+  }
+}
+
+function goNext(){
+  if(state.idx >= CONFIG.questions.length - 1){ renderReport(); return; }
+  state.idx++; renderQuestion();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+function renderReport(){
+  CONFIG.questions.forEach(x => { if(state.ans[x.id] === undefined) state.ans[x.id] = defOf(x); });
+  const r = compute(state.ans);
+  const sc = Math.round(r.total);
+  const pb = isFinite(r.payback) ? fmt(r.payback, 1) + " 年" : "算不回";
+
+  let no = 0;
+  const N = () => String(++no).padStart(2, "0");
+  const parts = [];
+
+  parts.push(`<div class="r-head">
+      <div class="l">
+        <div class="tag">GRADUATE · 读研账本</div>
+        <h1>你的${CONFIG.subject}报告</h1>
+        <p>把学费、生活费、少赚的工资、奖助和毕业后的起薪差，放在一起算一次。</p>
+      </div>
+      <div class="r">
+        <div class="k">读研性价比</div>
+        <div class="score">${sc}</div>
+        <div class="tier">${r.tier.name}</div>
+        <div class="note">满分 100 · 越高越值</div>
+      </div>
+    </div>
+    <div class="stats3">
+      <div class="stat3"><div class="k">读研净投入</div><div class="v">${fmt(r.netCost / 10000, 1)}<small> 万</small></div><div class="d">总成本−奖助</div></div>
+      <div class="stat3"><div class="k">回本要多久</div><div class="v">${isFinite(r.payback) ? fmt(r.payback, 1) : "—"}<small> 年</small></div><div class="d">净投入÷每年薪资差</div></div>
+      <div class="stat3"><div class="k">起薪溢价</div><div class="v">${(r.premium >= 1 ? "+" : "")}${fmt((r.premium - 1) * 100, 0)}<small> %</small></div><div class="d">硕士÷本科月薪</div></div>
+    </div>`);
+
+  parts.push(`<div class="card">
+      <div class="no">${N()}</div>
+      <h2>最终评估</h2>
+      <p>${r.tier.text}</p>
+      <div class="rows">
+        <div class="row"><span class="k">读研性价比</span><span class="v">${sc} 分（${r.tier.name}）</span></div>
+        <div class="row"><span class="k">目标院校</span><span class="v">${r.school.label}</span></div>
+        <div class="row"><span class="k">学制</span><span class="v">${r.years} 年</span></div>
+        <div class="row"><span class="k">读研净投入</span><span class="v">${fmt(r.netCost / 10000, 1)} 万</span></div>
+        <div class="row"><span class="k">回本年限</span><span class="v">${pb}</span></div>
+      </div>
+    </div>`);
+
+  parts.push(`<div class="card">
+      <div class="no">${N()}</div>
+      <h2>六维总览</h2>
+      ${r.dims.map(d => `<div class="ovrow"><span class="nm">${d.short}</span><div class="ovbar"><span style="width:${clamp(d.score, 2, 100)}%"></span></div><span class="sc">${fmt(d.score, 0)}</span></div>`).join("")}
+    </div>`);
+
+  parts.push(r.dims.map(d => `<div class="card">
+      <div class="no">${N()}</div>
+      <h2>${d.name}</h2>
+      <div class="dimhead"><span class="s">${fmt(d.score, 0)}<small> / 100</small></span></div>
+      <div class="dimbar"><span style="width:${clamp(d.score, 2, 100)}%"></span></div>
+      <p>${d.text}</p>
+      <div class="rows">${d.rows.map(x => `<div class="row"><span class="k">${x[0]}</span><span class="v">${x[1]}</span></div>`).join("")}</div>
+    </div>`).join(""));
+
+  parts.push(`<div class="card">
+      <div class="no">${N()}</div>
+      <h2>最加分 / 最拖分</h2>
+      <div class="twocol">
+        <div class="tw"><div class="t">最加分</div><div class="n">${r.best.name}</div><p>${fmt(r.best.score, 0)} 分，是你读研这件事里最站得住的一点。</p></div>
+        <div class="tw"><div class="t">最拖分</div><div class="n">${r.worst.name}</div><p>${fmt(r.worst.score, 0)} 分，做决定之前先把它想明白。</p></div>
+      </div>
+    </div>`);
+
+  parts.push(`<div class="card">
+      <div class="no">${N()}</div>
+      <h2>给你的 ${r.tips.length} 条建议</h2>
+      ${r.tips.map((t, i) => `<div class="advice"><i>${i + 1}</i><p>${t}</p></div>`).join("")}
+    </div>`);
+
+  parts.push(`<div class="disclaimer">${CONFIG.disclaimer}<br>由 ${CONFIG.brand} 制作 · 趣味测算，非专业建议。</div>`);
+
+  $("#report-body").innerHTML = parts.join("");
+  show("screen-report");
+  $("#bottombar").classList.remove("hide");
+  window.scrollTo({top:0, behavior:"instant"});
+  window.__result = r;
+}
+
+/* ---------- 海报 ---------- */
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+  let line = "", lines = [];
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxWidth && line){ lines.push(line); line = ch; if(lines.length === maxLines) break; }
+    else line += ch;
+  }
+  if(lines.length < maxLines && line) lines.push(line);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return lines.length;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function makePoster(){
+  const r = window.__result; if(!r) return null;
+  const W = 1080, H = 1440, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const FONT = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#1c0b13"); g.addColorStop(1, "#431c2c");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W - 80, 140, 10, W - 80, 140, 560);
+  glow.addColorStop(0, "rgba(224,163,74,.36)"); glow.addColorStop(1, "rgba(224,163,74,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "600 28px " + FONT;
+  ctx.fillText("GRADUATE SCHOOL CHECK · 读研账本", 78, 118);
+  ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.font = "800 58px " + FONT;
+  ctx.fillText("我的读研性价比报告", 78, 206);
+
+  const sc = String(Math.round(r.total));
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 240px " + FONT;
+  ctx.fillText(sc, 68, 500);
+  const sw = ctx.measureText(sc).width;
+  ctx.font = "800 66px " + FONT; ctx.fillText("分", 68 + sw + 16, 500);
+
+  ctx.font = "800 52px " + FONT;
+  const tw = ctx.measureText(r.tier.name).width + 56;
+  ctx.fillStyle = "rgba(224,163,74,.24)";
+  roundRect(ctx, 78, 552, tw, 86, 20); ctx.fill();
+  ctx.fillStyle = "#ffe0a8"; ctx.fillText(r.tier.name, 106, 612);
+
+  const stats = [
+    ["读研净投入", fmt(r.netCost / 10000, 1) + " 万"],
+    ["回本要多久", isFinite(r.payback) ? fmt(r.payback, 1) + " 年" : "算不回"],
+    ["起薪溢价", (r.premium >= 1 ? "+" : "") + fmt((r.premium - 1) * 100, 0) + "%"]
+  ];
+  stats.forEach((s, i) => {
+    const x = 78 + i * 312;
+    ctx.fillStyle = "rgba(255,255,255,.08)"; roundRect(ctx, x, 690, 288, 180, 28); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.56)"; ctx.font = "500 28px " + FONT; ctx.fillText(s[0], x + 30, 748);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 52px " + FONT; ctx.fillText(s[1], x + 30, 826);
+  });
+
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = "600 44px " + FONT;
+  wrapText(ctx, "「" + r.tier.line + "」", 78, 960, 920, 66, 2);
+
+  ctx.fillStyle = "rgba(255,255,255,.62)"; ctx.font = "500 32px " + FONT;
+  ctx.fillText("最加分：" + r.best.name.split("：").pop() + " " + fmt(r.best.score, 0) + " 分", 78, 1096);
+  ctx.fillText("最拖分：" + r.worst.name.split("：").pop() + " " + fmt(r.worst.score, 0) + " 分", 78, 1156);
+
+  ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fillRect(78, 1258, 924, 2);
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 38px " + FONT;
+  ctx.fillText("你的读研账，算了吗 →", 78, 1340);
+  ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "500 30px " + FONT;
+  ctx.textAlign = "right"; ctx.fillText(CONFIG.brand, 1002, 1340); ctx.textAlign = "left";
+
+  return cv.toDataURL("image/png");
+}
+
+function showPoster(){
+  const url = makePoster(); if(!url) return;
+  const mask = document.createElement("div"); mask.className = "poster-mask";
+  mask.innerHTML = `<img src="${url}" alt="分享海报"><div class="hint">长按图片保存到相册（电脑端可右键另存）</div><button class="close">关闭</button>`;
+  mask.querySelector(".close").onclick = () => mask.remove();
+  mask.addEventListener("click", e => { if(e.target === mask) mask.remove(); });
+  document.body.appendChild(mask);
+}
+
+/* ---------- 事件 ---------- */
+$("#btn-start").onclick = () => { state.idx = 0; show("screen-quiz"); renderQuestion(); };
+$("#btn-back").onclick = () => { if(state.idx > 0){ state.idx--; renderQuestion(); } };
+$("#btn-next").onclick = () => goNext();
+$("#btn-poster").onclick = showPoster;
+$("#btn-retry").onclick = () => { state.idx = -1; state.ans = {}; $("#bottombar").classList.add("hide"); show("screen-cover"); window.scrollTo(0,0); };
+$("#brand-name").textContent = CONFIG.brand;
+
+/* ---------- 演示模式：?demo=quiz / ?demo=report / ?demo=poster ---------- */
+(function(){
+  const m = (location.search || "").match(/demo=(\w+)/);
+  if(!m) return;
+  if(m[1] === "quiz"){ state.idx = 2; show("screen-quiz"); renderQuestion(); }
+  if(m[1] === "report" || m[1] === "poster"){
+    CONFIG.questions.forEach(q => { state.ans[q.id] = defOf(q); });
+    renderReport();
+    if(m[1] === "poster") setTimeout(showPoster, 60);
+  }
+})();
+</script>
+</body>
+</html>
